@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-21T21:58:54.034Z",
+  "exportedAt": "2026-12-21T23:07:37.657Z",
   "repository": "https://github.com/QadeerBurio/DevOS-Agent",
   "files": {
     ".gitignore": "89d2e6181af55d0f98a7e0617ddde829df829abbdd50fea2c19de5b31d3f9ef0",
@@ -22,17 +22,17 @@
     "packages/engine/src/agents/schemas.ts": "9259cb832cba3afa9ccd44cfc43e5973daa475074f27d8683190f06b48ba1d30",
     "packages/engine/src/checks/checkRunner.ts": "72b66eb5a98ea09c189c6a1de8968b8bd416c70738d680f6a0c8b5954b830571",
     "packages/engine/src/checks/detect.ts": "77d934eb202cf2f8ec1f215700f2563859992c394530b1a4ad9f0c6ebdd21c7b",
-    "packages/engine/src/engine.test.ts": "362b84f847462238d127a3bf99f002a4f4f8862d3367c682fb89b3e3db24e45d",
+    "packages/engine/src/engine.test.ts": "e1f6047e98fd866fa273760df10c592d16c4c7e29f0c749ce403a84e07fdd7c0",
     "packages/engine/src/index.ts": "6e4251b3e238203378fe1a8e7bb5c8b9e5f7c419806d61a8cf351b576c97f486",
-    "packages/engine/src/pipeline.ts": "c9a4cd62b84f4fd5bed160d474c732e22c1f13a55a76d457f4d7bf65b29359e8",
+    "packages/engine/src/pipeline.ts": "337e84686acf7e0d698254a808b52cdc63a75046c46dc760ef755000f40053c3",
     "packages/engine/src/process/run.ts": "ebb87366121126b7122092752cccbb958442eb79e0840457b9706c9632e38477",
     "packages/engine/src/providers/claudeCode.ts": "921a40ebdce1c6e15f38998fe3dbe1493d7660aa64cf7bad417bdccb5dd65897",
     "packages/engine/src/providers/provider.ts": "7f94a5d33a8077f8f3af847ebde4a238e6f3ef4d97db4ec05950c445d8cbcb15",
     "packages/engine/src/providers/toolGuard.ts": "a6332a87356f02fb6c813fbb456cb96facd9f692585b77ce0350b03bf7f40ecd",
     "packages/engine/src/runner/cli.ts": "210c39bf40f6692c42722ea59c65da11fd68d7c993550f243fd122c6e9358e20",
     "packages/engine/src/runner/protocol.ts": "f621adf7df1fa22f0703a4b293d3e430f1bf42e51efd6e1d87a4db7c36633b6a",
-    "packages/engine/src/runner/sandbox.ts": "c2be8bc421ff221fa94d1e67eddbc209f1eca01076eb04ae532be0152794fa95",
-    "packages/engine/src/sandbox.test.ts": "7fe55ccb4dedfdb68c98e694565176f9d33da57b882d94709a7d005d919efff3",
+    "packages/engine/src/runner/sandbox.ts": "0fd1774322586ea2e7cf11915ff58ce64ea3519e1d35098994ea1aba07b82881",
+    "packages/engine/src/sandbox.test.ts": "ac3824ee769cb4a375697c3cedd185cae3bbd1bff085f83d614124c85dfafc08",
     "packages/engine/src/workspace/git.ts": "882babc9c58521553db00aab1c933f2b9d824888394c8ae3f71b308189bcf6ed",
     "packages/engine/src/workspace/gitOps.ts": "4785ab935aceaf196e442e24e3494bb68b2c43ef31d38e3770745645068e7bf0",
     "packages/engine/src/workspace/workspaceManager.ts": "666bfbf91280890e23304d9829f020b6b76ced27b644f49c7ecfd9e93f9fe3c4",
@@ -48,9 +48,9 @@
     "deploy/egress-proxy/allowlist": "8e02a27074703f9e4f3eaf0a92c1a1f62ee8a88c6fcac50219e998325ef4e4ab",
     "deploy/egress-proxy/Dockerfile": "d03c692daa16cc61083c6e69e283f527312ba8e3b2ac2f25c20c339ebaf7cfb3",
     "deploy/egress-proxy/tinyproxy.conf": "f9b32390e64d7c1a4dad7eb04b12c878dd36e1a3e0e51c1e827de22ea263d8e8",
-    "scripts/sandbox-security-test.mjs": "20ee20ddf55d3722f10c519994e413b3fe834f643f2b11561190daf8c905d2c1",
-    "README.md": "bf8105c2424be9153ceecc430694002998cafc43b8bf87c659e8f314868b23cb",
-    "REPOSITORIES.md": "bd544827ce4ea55c3241a48680599d5b603fc22040cb645a1b038271eba5746c",
-    "scripts/secret-scan.mjs": "88a72fa4b7e730a396c26e5bf7c5c67b26edf5d6390cefd95a253f8ede23a540"
+    "scripts/tests/sandbox-security-test.mjs": "7d876faab0e6dfe91b25c01c46953c9807fcdfefca67d34cfa7017ee4b7ed6fd",
+    "README.md": "f0843c0fa06b6a0921c580cfb2959214e2adae2532d1d87f08470d7608f14597",
+    "REPOSITORIES.md": "d67bede5f511356f69835285dfc8ce9cf6fd6ff2d85cc73353193f0fce89bd53",
+    "scripts/tests/secret-scan.mjs": "bdc308285b50acfdbc34197d152a028f26d62ddc7bc0e17ffb84ba36bf727b7a"
   }
 }
