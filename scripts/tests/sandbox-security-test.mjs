@@ -5,14 +5,14 @@
  * replacing only the entrypoint with a probe script, and checks isolation.
  * Needs: Docker running, devos-runner:latest built, the compose stack up
  * (devos-sandbox network + egress-proxy). Leaves nothing behind.
- *   node scripts/sandbox-security-test.mjs
+ *   node scripts/tests/sandbox-security-test.mjs
  */
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const { dockerArgs } = await import(pathToFileURL(path.join(root, 'packages/engine/dist/runner/sandbox.js')).href);
 const docker = [process.env.DOCKER, 'E:/Docker/Program/resources/bin/docker.exe', 'C:/Program Files/Docker/Docker/resources/bin/docker.exe']
   .find((p) => p && fs.existsSync(p)) ?? 'docker';
