@@ -1,0 +1,29 @@
+# Sandbox image for cloud tasks (CLOUD_SANDBOX=docker).  One container per task:
+# the backend starts it with --rm -i, memory/CPU/PID limits, all capabilities
+# dropped and no-new-privileges, and sends the job as NDJSON on stdin.
+#   docker build -f deploy/Dockerfile.runner -t devos-runner:latest .
+FROM node:22-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/shared/package.json packages/shared/
+COPY packages/engine/package.json packages/engine/
+COPY local-agent/package.json local-agent/
+RUN npm ci --ignore-scripts
+COPY packages packages
+RUN npm run build:packages
+
+FROM node:22-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates tini \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY packages/shared/package.json packages/shared/
+COPY packages/engine/package.json packages/engine/
+COPY local-agent/package.json local-agent/
+RUN npm ci --omit=dev --ignore-scripts -w @devos/engine -w @devos/shared && npm cache clean --force
+COPY --from=build /app/packages/shared/dist packages/shared/dist
+COPY --from=build /app/packages/engine/dist packages/engine/dist
+RUN useradd -m -u 1001 devos && mkdir /work && chown devos /work
+USER devos
+ENV DEVOS_WORKSPACE_ROOT=/work HOME=/home/devos
+ENTRYPOINT ["tini", "--", "node", "/app/packages/engine/dist/runner/cli.js"]
